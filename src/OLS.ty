@@ -1,0 +1,19 @@
+record Model {
+    fit: (X: Matrix,y: Matrix) -> Matrix
+    predict: (x: Matrix) -> Matrix
+}
+
+class OLS is Model {
+    pub var beta: Matrix
+
+    pub func fit(X: Matrix,y: Matrix) -> Matrix {
+        this.beta = (X.transpose()@X).inverse()@X.transpose()@y
+
+        return this.beta
+    }
+
+    pub func predict(x: Matrix) -> Matrix {
+        return x@this.beta
+    }
+}
+

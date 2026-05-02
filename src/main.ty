@@ -1,0 +1,23 @@
+import "./OLS.ty" as OLS
+pyimport matplotlib.pyplot as plt
+
+const X = Matrix([[1],[4],[7]])
+
+const Y = Matrix([[3],[6],[8]])
+
+const MODEL = OLS.OLS()
+
+MODEL.fit(X: X,y: Y)
+
+var x = Matrix([1])
+
+print(MODEL.predict(x))
+
+var xs = X.transpose()[0]
+var ys = Y.transpose()[0]
+var yhat = (X@MODEL.beta).transpose()[0]
+
+plt.plot(xs,ys,"o")
+plt.plot(xs,yhat)
+plt.show()
+
